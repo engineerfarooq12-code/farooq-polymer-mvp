@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Muhammad Farooq Noor — Polymer Engineering Portfolio & AI Career Hub (MVP)
 
-## Getting Started
+A full-stack Minimum Viable Product (MVP) web application showcasing the engineering portfolio, R&D formulations, blown film extrusion expertise, quality testing laboratory capabilities, and **OpenRouter-powered AI Career Assistant** of **Muhammad Farooq Noor, Polymer Engineer (B.E.)**.
 
-First, run the development server:
+- **Live Website URL:** *(add your Vercel URL after deployment)*
+- **GitHub Repository:** https://github.com/engineerfarooq12-code/farooq-polymer-mvp
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Key Features
+
+- **Executive Spotlight Home (`/`):** Responsive hero with illuminated portrait spotlight, key metrics (16+ years R&D experience, 5 extruders, 3 China procurement visits, 3.08 GPA), core engineering pillars, and featured projects loaded from PostgreSQL.
+- **Experience & Lab Matrix (`/experience`):** Career timeline (`Transworld Multipurpose Industries: May 2, 2010 – Present (2026)`, `Brother Industries (Dux)`, `Pelikan Pipe Internship`), education, certifications (`Lean Six Sigma White Belt`, `Engro Polymer & Chemicals`), and flexible packaging Quality Testing Lab matrix.
+- **Filterable Projects Portfolio (`/projects`):** Live search and category filtering (`Formulation`, `R&D`, `Thesis`, `CAD`, `Procurement`, `Internship`) with expandable technical case-study modals backed by Supabase.
+- **Context-Aware AI Chatbot (`/chat` + Floating Widget):** Powered by **OpenRouter** using **`nvidia/nemotron-3-ultra-550b-a55b:free`** (NVIDIA Nemotron 3 Ultra free tier). Injects verified CV context and live database projects into every prompt and saves conversation history in Supabase.
+- **Persistent Contact Form (`/contact`):** Validated server-side inquiry submissions stored directly in Supabase PostgreSQL.
+- **Authenticated Admin Dashboard (`/admin`):** Protected by Supabase Auth email/password login. Displays system health checks (`Supabase`, `Tables`, `OpenRouter`), full **Project CRUD** (Create / Edit / Delete), and **Inquiry Management** (review status updates & delete).
+
+---
+
+## Technology Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend & Backend** | Next.js (App Router, TypeScript), React, Tailwind CSS |
+| **Database & Auth** | Supabase (PostgreSQL + Row-Level Security + Auth) |
+| **AI Chatbot** | OpenRouter API (`nvidia/nemotron-3-ultra-550b-a55b:free`) |
+| **Source Control** | Git & GitHub (via GitHub Desktop) |
+| **Hosting** | Vercel |
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+  User["Visitor / Recruiter Browser"] --> UI["Next.js Frontend Pages\n(/, /experience, /projects, /chat, /contact, /admin)"]
+  UI --> API["Next.js Server API Routes\n(/api/projects, /api/experiences, /api/inquiries, /api/chat, /api/health)"]
+  API --> DB[("Supabase PostgreSQL\nprojects, experiences, inquiries, chat_messages")]
+  API --> Auth["Supabase Auth\n(Admin Session Verification)"]
+  API --> AI["OpenRouter API\n(nvidia/nemotron-3-ultra-550b-a55b:free)"]
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Setup Instructions (Local Development)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Environment Variables
+Create `.env.local` in the project root (ignored by `.gitignore`):
 
-## Learn More
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_key_here
+SUPABASE_SECRET_KEY=sb_secret_your_key_here
+OPENROUTER_API_KEY=sk-or-v1-your_openrouter_key_here
+OPENROUTER_MODEL=nvidia/nemotron-3-ultra-550b-a55b:free
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
 
-To learn more about Next.js, take a look at the following resources:
+*(Classic `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` names are also supported automatically.)*
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Initialize Supabase Database
+1. Open your Supabase project → **SQL Editor**.
+2. Paste the full contents of [`supabase/schema.sql`](supabase/schema.sql) and click **Run**.
+3. Create an Admin login under **Authentication → Users → Add user** (email + password) so you can sign into `/admin`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 3. Run Locally
+```bash
+npm install
+npm run dev
+```
+Open `http://localhost:3000`.
 
-## Deploy on Vercel
+### 4. Deploy to Vercel
+1. Commit and push to GitHub using **GitHub Desktop** (verify `.env.local` is never committed).
+2. Import the repository at [vercel.com](https://vercel.com).
+3. Add the exact environment variables from `.env.local` in Vercel **Project Settings → Environment Variables** (set `NEXT_PUBLIC_SITE_URL` to your deployed `https://...vercel.app` URL).
+4. Click **Deploy** and test CRUD (`/admin`), contact submissions (`/contact`), and the AI chatbot (`/chat`) on the live URL.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Privacy Note
+Sensitive personal identifiers (CNIC/NIC number, date of birth, and marital status) are intentionally excluded from the public website, seed database, AI system prompt, and repository.
