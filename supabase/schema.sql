@@ -152,12 +152,12 @@ select * from (
       true
     ),
     (
-      'China Machinery Selection & Blown Film Extruder Procurement',
+      'China Machinery Selection & Polymer Line Procurement (5 Visits)',
       'Procurement',
       'Industrial',
-      'Completed 3 consecutive technical visits to China to evaluate, select, and procure blown film extruders, mixers, and slitters.',
-      'Represented Transworld Multipurpose Industries on three consecutive technical procurement missions to China. Conducted vendor capability evaluations, machine trials, output verification, and specification negotiations for new blown film extruders, industrial resin mixers, and slitting equipment.',
-      array['China Procurement', 'Extruders', 'Mixers', 'Slitters', 'CAPEX'],
+      'Completed 5 technical visits to China covering blown film extruders, mixers, slitters, PVC Rigid & Soft Calender lines, and PVC Cast Extrusion.',
+      'Represented Transworld Multipurpose Industries across 5 technical procurement missions to China. The first 3 consecutive visits focused on vendor capability evaluations, machine trials, output verification, and specification negotiations for new blown film extruders, industrial resin mixers, and slitting equipment. The last 2 visits focused specifically on PVC Rigid Calender Line, PVC Soft Calender Line, and PVC Cast Extrusion technologies.',
+      array['China Procurement', 'Blown Film Extruders', 'PVC Rigid Calender', 'PVC Soft Calender', 'PVC Cast Extrusion'],
       true
     ),
     (

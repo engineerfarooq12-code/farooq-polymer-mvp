@@ -9,7 +9,7 @@ A full-stack Minimum Viable Product (MVP) web application showcasing the enginee
 
 ## Key Features
 
-- **Executive Spotlight Home (`/`):** Responsive hero with illuminated portrait spotlight, key metrics (16+ years R&D experience, 5 extruders, 3 China procurement visits, 3.08 GPA), core engineering pillars, and featured projects loaded from PostgreSQL.
+- **Executive Spotlight Home (`/`):** Responsive hero with illuminated portrait spotlight, key metrics (16+ years R&D experience, 5 extruders, 5 China procurement visits including PVC Rigid/Soft Calender & Cast Extrusion lines, 3.08 GPA), core engineering pillars, and featured projects loaded from PostgreSQL.
 - **Experience & Lab Matrix (`/experience`):** Career timeline (`Transworld Multipurpose Industries: May 2, 2010 – Present (2026)`, `Brother Industries (Dux)`, `Pelikan Pipe Internship`), education, certifications (`Lean Six Sigma White Belt`, `Engro Polymer & Chemicals`), and flexible packaging Quality Testing Lab matrix.
 - **Filterable Projects Portfolio (`/projects`):** Live search and category filtering (`Formulation`, `R&D`, `Thesis`, `CAD`, `Procurement`, `Internship`) with expandable technical case-study modals backed by Supabase.
 - **Context-Aware AI Chatbot (`/chat` + Floating Widget):** Powered by **OpenRouter** using **`nvidia/nemotron-3-ultra-550b-a55b:free`** (NVIDIA Nemotron 3 Ultra free tier). Injects verified CV context and live database projects into every prompt and saves conversation history in Supabase.

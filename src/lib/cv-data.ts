@@ -20,7 +20,7 @@ export const PROFILE = {
   metrics: [
     { value: "16+", label: "Years Experience", note: "May 2010 – Present (2026)" },
     { value: "5", label: "Extruders Managed", note: "Label Printing Film Lines" },
-    { value: "3x", label: "China Visits", note: "Extruder & Mixer Procurement" },
+    { value: "5x", label: "China Visits", note: "Blown Film, Calender & Cast Lines" },
     { value: "3.08", label: "B.E. GPA", note: "PEC Accredited Degree" },
   ],
   education: [
@@ -222,14 +222,20 @@ export const FALLBACK_PROJECTS: Project[] = [
   },
   {
     id: "proj-4",
-    title: "China Machinery Selection & Blown Film Extruder Procurement",
+    title: "China Machinery Selection & Polymer Line Procurement (5 Visits)",
     category: "Procurement",
     year: "Industrial",
     summary:
-      "Completed 3 consecutive technical visits to China to evaluate, select, and procure blown film extruders, mixers, and slitters.",
+      "Completed 5 technical visits to China covering blown film extruders, mixers, slitters, PVC Rigid & Soft Calender lines, and PVC Cast Extrusion.",
     details:
-      "Represented Transworld Multipurpose Industries on three consecutive technical procurement missions to China. Conducted vendor capability evaluations, machine trials, output verification, and specification negotiations for new blown film extruders, industrial resin mixers, and slitting equipment.",
-    tags: ["China Procurement", "Extruders", "Mixers", "Slitters", "CAPEX"],
+      "Represented Transworld Multipurpose Industries across 5 technical procurement missions to China. The first 3 consecutive visits focused on vendor capability evaluations, machine trials, output verification, and specification negotiations for new blown film extruders, industrial resin mixers, and slitting equipment. The last 2 visits focused specifically on PVC Rigid Calender Line, PVC Soft Calender Line, and PVC Cast Extrusion technologies.",
+    tags: [
+      "China Procurement",
+      "Blown Film Extruders",
+      "PVC Rigid Calender",
+      "PVC Soft Calender",
+      "PVC Cast Extrusion",
+    ],
     featured: true,
   },
   {
