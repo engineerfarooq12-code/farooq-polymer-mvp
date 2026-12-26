@@ -2,7 +2,7 @@
 
 A full-stack Minimum Viable Product (MVP) web application showcasing the engineering portfolio, R&D formulations, blown film extrusion expertise, quality testing laboratory capabilities, and **OpenRouter-powered AI Career Assistant** of **Muhammad Farooq Noor, Polymer Engineer (B.E.)**.
 
-- **Live Website URL:** *(add your Vercel URL after deployment)*
+- **Live Website URL:** https://farooq-polymer-portfolio.vercel.app/
 - **GitHub Repository:** https://github.com/engineerfarooq12-code/farooq-polymer-mvp
 
 ---
